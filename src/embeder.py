@@ -2,10 +2,10 @@ from ollama import Client
 from pathlib import Path
 import numpy as np
 
-import config
-EMBED_MODEL = config.EMBED_MODEL
-FOLDER_PATH = config.FOLDER_PATH
-SUPPORTED_FILE = config.SUPPORTED_FILE
+import src.config
+EMBED_MODEL = src.config.EMBED_MODEL
+FOLDER_PATH = src.config.FOLDER_PATH
+SUPPORTED_FILE = src.config.SUPPORTED_FILE
 client = Client(host="http://localhost:11434")
 
 def text_to_chunk(text: str, chunk_size: int = 500, overlap:int = 100):

@@ -2,13 +2,13 @@ from ollama import Client
 from pathlib import Path
 import numpy as np
 
-from embeder import retrieve, index_folder
+from src.embeder import retrieve, index_folder
 
-import config
-CHAT_MODEL = config.CHAT_MODEL
-EMBED_MODEL = config.EMBED_MODEL
-SUPPORTED_FILE = config.SUPPORTED_FILE
-FOLDER_PATH = config.FOLDER_PATH
+import src.config
+CHAT_MODEL = src.config.CHAT_MODEL
+EMBED_MODEL = src.config.EMBED_MODEL
+SUPPORTED_FILE = src.config.SUPPORTED_FILE
+FOLDER_PATH = src.config.FOLDER_PATH
 client = Client(host = "http://localhost:11434")
 
 
@@ -67,4 +67,3 @@ def chatbot():
         messages.append({"role": "user", "content" : user_input})
         messages.append({"role" : "assistant", "content" : reply})
 
-chatbot()
