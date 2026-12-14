@@ -1,7 +1,7 @@
 from ollama import Client
 from pathlib import Path
-import numpy as np
 
+from src.query_rewriter import re_write 
 from src.embeder import retrieve, index_folder
 
 import src.config
@@ -28,10 +28,10 @@ def chatbot():
             ]
 
         )
-
+        query = re_write(user_input)
         augmented_prompt = (
             f"Context: \n{context}\n\n"
-            f"Question: {user_input}"
+            f"Question: {query}"
         )
 
         request_message = messages + [{"role": "user", "content": augmented_prompt}]
