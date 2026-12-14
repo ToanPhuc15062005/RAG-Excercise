@@ -29,13 +29,6 @@ def embed_chunk(chunks: list[str], batch_size = 32) -> np.ndarray:
     normalize = np.linalg.norm(vectors, axis=1, keepdims=True)
     return vectors / np.clip(normalize, 1e-12, None)
 
-def file_to_vector(file_name:str):
-    with open(file_name, "r", encoding="utf-8") as f:
-        raw_text = f.read()
-    chunks = text_to_chunk(raw_text, chunk_size=500, overlap=100)
-    chunk_vector = embed_chunk(chunks)
-    return chunk_vector
-
 def index_folder(folder_path: str):
     root = Path(folder_path)
     records = []
@@ -59,7 +52,7 @@ def index_folder(folder_path: str):
     vectors = embed_chunk([r["text"] for r in records])
     return records, vectors
 
-def retrieve(query: str, chunk_vectors: np.array, records: list[dict], top_k: int=3, min_score: float=0.0, ) -> list[str]:
+def retrieve(query: str, chunk_vectors: np.ndarray, records: list[dict], top_k: int=3, min_score: float=0.0, ) -> list[dict]:
     query_vector = embed_chunk([query])[0]
     scores = chunk_vectors @ query_vector
     top_indices = np.argsort(scores)[::-1][:top_k]

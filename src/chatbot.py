@@ -1,5 +1,4 @@
 from ollama import Client
-from pathlib import Path
 
 from src.query_rewriter import re_write 
 from src.embeder import retrieve, index_folder
@@ -36,7 +35,7 @@ def chatbot():
 
         request_message = messages + [{"role": "user", "content": augmented_prompt}]
         response = client.chat(
-            model="qwen3.5:4b",
+            model=CHAT_MODEL,
             messages=request_message,
             stream=True,
             think = True,

@@ -1,5 +1,8 @@
 from ollama import Client
 
+import src.config
+CHAT_MODEL = src.config.CHAT_MODEL
+
 client = Client(host="http://localhost:11434")
 
 
@@ -32,9 +35,8 @@ def re_write(query: str, messages: list[dict] = None):
     ]
 
 
-    queries = []  
     response = client.chat(
-        model="qwen3.5:4b",
+        model=CHAT_MODEL,
         messages=prompt,
         stream=False,
         think = False,
